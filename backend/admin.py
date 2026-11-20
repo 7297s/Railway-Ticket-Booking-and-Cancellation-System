@@ -11,11 +11,10 @@ class RailwayAdminstration:
         else:
             self.train_directory[train_no] = train_obj
 
-    def delete_trian(self, train_no):
+    def delete_train(self, train_no):
         try:
             del self.train_directory[train_no]
         except FileNotFoundError:
             return "No Such Train Present"
 
-
-
+    
