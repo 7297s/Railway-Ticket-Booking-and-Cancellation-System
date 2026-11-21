@@ -9,5 +9,3 @@ class Train:
 
     def display(self):
         return [self.train_no, self.origin, self.destinaiton, self.arival_time, self.departure_time]
-
-    
