@@ -7,4 +7,5 @@ class Passenger:
 
     def details(self):
         return [self.name, self.age, self.gender, self.train_no]
+
     

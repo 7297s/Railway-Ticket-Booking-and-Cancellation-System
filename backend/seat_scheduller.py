@@ -4,7 +4,4 @@ class SeatScheduller:
         self.passenger_obj = passenger_obj
         self.seat_dir = seat_dir
         pass
-
-    def 
-
     
