@@ -33,9 +33,6 @@ class Booking_System:
     def book_ticket(self,train_obj):
         if self.seat_check(train_obj.train_no):
             self.seat_dir.update_seat(train_obj)
-            
-
-        
         pass
 
     def cancel_ticket(self):

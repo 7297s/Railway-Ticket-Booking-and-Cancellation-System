@@ -5,13 +5,14 @@ class seat_directory:
         self.routes_dir = routes_dir
         pass
 
-    def add_seats(self, train_obj, total_seat = 100, cnf_seat = 0, waitlist = 0):
-        self.seat_dir[train_obj] = [total_seat, cnf_seat, waitlist]
+    def add_train_seats(self,train_obj):
+        self.seat_dir[train_obj] = {self.routes_dir[(train_obj.origin, train_obj.destination)]}
 
-    def update_seats(self, train_obj, seats = 1):
-        if self.seat_dir[train_obj][0] == self.seat_dir[train_obj][1] + seats :
-            self.seat_dir[train_obj][2] += seats
-            return "Ticket is added to Waitlist"
-        else:
-            self.seat_dir[train_obj][1] += seats
-            return "Done"
+    def update_seats(self, train_obj, start_p, end_p, seats = 1):
+        l = list(self.seat_dir[train_obj])
+        for x in range(list(l.index(start_p), l.index(end_p))):
+            self.seat_dir[train_obj][l[x]] += 1
+
+    
+
+        
