@@ -1,5 +1,5 @@
 class RailwayAdminstration:
-    def __int__(self,admin_id, name, train_directory):
+    def __init__(self,admin_id, name, train_directory):
         self.admin_id = admin_id
         self.name = name
         self.train_directory = train_directory
@@ -14,7 +14,7 @@ class RailwayAdminstration:
     def delete_train(self, train_no):
         try:
             del self.train_directory[train_no]
-        except FileNotFoundError:
+        except KeyError:
             return "No Such Train Present"
 
     

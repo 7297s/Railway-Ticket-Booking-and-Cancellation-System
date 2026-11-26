@@ -17,26 +17,18 @@ class Booking_System:
         except IndexError:
             return "No Such route possible"
     
-    def seat_check(self, train_no):
-        try:
-            for x in self.seat_dir.seat_dir:
-                if x.train_no == train_no:
-                    if x[train_no][1] != 0:
-                        return True
-                    else:
-                        return False
-            else:
-                return "No Such Train"
-        except IndexError:
-            return "Error"
+    def seat_check(self, train_no, start_p, end_p, seats = 1, max_seat = 100):
+        if self.seat_dir[self.train_dir.train_dir[train_no]][start_p] < max_seat and self.seat_dir[self.train_dir[train_no]][end_p] < max_seat :
+            return True
+        else: 
+            return False
+        
 
-    def book_ticket(self,train_obj):
-        if self.seat_check(train_obj.train_no):
-            self.seat_dir.update_seat(train_obj)
-        pass
+    def book_ticket(self, train_no, start_p, end_p, seats = 1):
+        self.seat_dir.update_seats(self.train_dir.train_dir[train_no],start_p,end_p, seats)
 
-    def cancel_ticket(self):
-        pass
+    def cancel_ticket(self, train_no, start_p, end_p, seats = -1):
+        self.seat_dir.update_seats(self.train_dir.train_dir[train_no],start_p,end_p, seats)
 
 
         
