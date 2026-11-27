@@ -17,8 +17,9 @@ class Booking_System:
         except IndexError:
             return "No Such route possible"
     
-    def seat_check(self, train_no, start_p, end_p, seats = 1, max_seat = 100):
-        self.train_dir
+    def seat_check(self, train_no, start_p, end_p, seats = 1):
+        for i,x in enumerate(self.train_dir[train_no]):
+            pass
         
 
     def book_ticket(self, train_no, start_p, end_p, seats = 1):
