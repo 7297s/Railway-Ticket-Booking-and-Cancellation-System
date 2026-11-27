@@ -18,10 +18,7 @@ class Booking_System:
             return "No Such route possible"
     
     def seat_check(self, train_no, start_p, end_p, seats = 1, max_seat = 100):
-        if self.seat_dir[self.train_dir.train_dir[train_no]][start_p] < max_seat and self.seat_dir[self.train_dir[train_no]][end_p] < max_seat :
-            return True
-        else: 
-            return False
+        self.train_dir
         
 
     def book_ticket(self, train_no, start_p, end_p, seats = 1):
@@ -29,6 +26,7 @@ class Booking_System:
 
     def cancel_ticket(self, train_no, start_p, end_p, seats = -1):
         self.seat_dir.update_seats(self.train_dir.train_dir[train_no],start_p,end_p, seats)
+
 
 
         

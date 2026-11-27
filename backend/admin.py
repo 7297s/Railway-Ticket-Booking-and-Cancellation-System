@@ -9,11 +9,12 @@ class RailwayAdminstration:
         if train_no in self.train_directory:
             return "Already Existed"
         else:
-            self.train_directory[train_no] = train_obj
+            self.train_directory.add_train(train_no, train_obj)
+            
 
     def delete_train(self, train_no):
         try:
-            del self.train_directory[train_no]
+            self.train_directory.remove_train(train_no)
         except KeyError:
             return "No Such Train Present"
 
