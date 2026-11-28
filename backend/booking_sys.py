@@ -1,7 +1,6 @@
 class Booking_System:
-    def __init__(self, train_dir, passenger_obj, routes, seat_dir, ticket_dir):
+    def __init__(self, train_dir, routes, seat_dir, ticket_dir):
         self.train_dir = train_dir
-        self.passenger_obj = passenger_obj
         self.routes = routes
         self.seat_dir = seat_dir
         self.ticket_dir = ticket_dir
@@ -22,12 +21,23 @@ class Booking_System:
             pass
         
 
-    def book_ticket(self, train_no, start_p, end_p, seats = 1):
-        self.seat_dir.update_seats(self.train_dir.train_dir[train_no],start_p,end_p, seats)
-
-    def cancel_ticket(self, train_no, start_p, end_p, seats = -1):
-        self.seat_dir.update_seats(self.train_dir.train_dir[train_no],start_p,end_p, seats)
-
+    def book_ticket(self,train_no, passenger_obj, start_p, end_p, seats = 1):
+        from uuid import uuid4
+        from ticket import Ticket
+        x = self.seat_dir.update_seats(self.train_dir.train_dir[train_no],start_p,end_p, seats)
+        status = False
+        if x:
+            ticket_id = uuid4()
+            ticket_obj = Ticket(ticket_id, passenger_obj, self.train_dir.train_dir[train_no], start_p, end_p, fare = 1000, status = True)
+            self.train_dir.add_ticket(ticket_obj)
+            return True
+        
+        return False
+        
+    def cancel_ticket(self, ticket_id, train_no, start_p, end_p, seats = -1):
+        x = self.seat_dir.update_seats(self.train_dir.train_dir[train_no],start_p,end_p, seats)
+        if x:
+            self.ticket_dir.delete_ticket(ticket_id)
 
 
         
