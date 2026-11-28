@@ -6,7 +6,7 @@ class RailwayAdminstration:
         pass
 
     def add_trains(self, train_no, train_obj):
-        if train_no in self.train_directory:
+        if train_no in self.train_directory.train_dir():
             return "Already Existed"
         else:
             self.train_directory.add_train(train_no, train_obj)

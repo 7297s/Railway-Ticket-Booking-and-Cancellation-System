@@ -29,7 +29,7 @@ class Booking_System:
         if x:
             ticket_id = uuid4()
             ticket_obj = Ticket(ticket_id, passenger_obj, self.train_dir.train_dir[train_no], start_p, end_p, fare = 1000, status = True)
-            self.train_dir.add_ticket(ticket_obj)
+            self.ticket_dir.add_ticket(ticket_obj)
             return True
         
         return False

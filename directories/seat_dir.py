@@ -33,7 +33,7 @@ class seat_directory:
                 return True     
 
     def update_seats(self, train_obj, start_p, end_p, seats = 1):
-        if self.check_seat:
+        if self.check_seat(train_obj.train_no, start_p, end_p, seats):
 
             l = list(self.seat_dir[train_obj])
             for x in range(list(l.index(start_p), l.index(end_p))):

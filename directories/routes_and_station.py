@@ -11,7 +11,7 @@ class Route_and_Nodes:
     def add_routes(self, routes_list = ["a","b","c","d"]):
         if self.routes_s[(routes_list[0],routes_list[-1])] not in self.routes_s:
             for i in range(len(routes_list) - 1):
-                self.routes_s[(routes_list[0],routes_list[-1])][(routes_list[i], routes_list(i+1))] = 0
+                self.routes_s[(routes_list[0],routes_list[-1])][(routes_list[i], routes_list[i+1])] = 0
             return "Added"
         else:
             return "already present"
